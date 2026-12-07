@@ -1,0 +1,9 @@
+{
+  "name": "get-build-number",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A GitHub Action that calculates build numbers from Git tags.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

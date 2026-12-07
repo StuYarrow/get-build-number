@@ -1,0 +1,32 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm test
+      - name: Run action
+        id: build
+        uses: ./
+        with:
+          major: '1'
+          minor: '2'
+      - name: Check action output
+        env:
+          BUILD_NUMBER: ${{ steps.build.outputs.build_number }}
+        run: node -e "if (!/^\d+$/.test(process.env.BUILD_NUMBER)) process.exit(1)"

@@ -1,0 +1,18 @@
+name: Get build number
+description: Calculate the next build number from remote Git tags.
+inputs:
+  major:
+    description: Major version to match in tags.
+    required: true
+  minor:
+    description: Minor version to match in tags.
+    required: true
+  tag-regex:
+    description: JavaScript regular expression with named major, minor, and build captures.
+    required: false
+outputs:
+  build_number:
+    description: Next build number, or 0 if no matching tags exist.
+runs:
+  using: node24
+  main: index.js
